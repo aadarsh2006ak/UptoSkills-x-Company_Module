@@ -1,0 +1,51 @@
+import React from "react";
+import { BATCHES } from "../../constants/placementDriveConstants";
+
+const BatchEligibility = ({ selectedBatches = [], onChange, isEditable = true, darkMode }) => {
+  const handleToggle = (batch) => {
+    if (!isEditable) return;
+    if (selectedBatches.includes(batch)) {
+      onChange(selectedBatches.filter((b) => b !== batch));
+    } else {
+      onChange([...selectedBatches, batch]);
+    }
+  };
+
+  return (
+    <div className="space-y-2">
+      <label className={`block text-sm font-semibold ${darkMode ? 'text-gray-300' : 'text-gray-700'}`}>
+        Eligible Batches <span className="text-red-500">*</span>
+      </label>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        {BATCHES.map((batch) => {
+          const isChecked = selectedBatches.includes(batch);
+          return (
+            <label
+              key={batch}
+              className={`flex items-center gap-3 px-3 py-2.5 rounded-lg border text-sm cursor-pointer transition-all ${
+                isChecked
+                  ? darkMode
+                    ? "border-[#ff6d34] bg-[#ff6d34]/10 text-[#ff6d34] font-medium"
+                    : "border-[#ff7a00] bg-[#fff4ec] text-[#ff7a00] font-medium"
+                  : darkMode
+                    ? "border-[#3D3D3D] hover:bg-[#2D2D2D] text-gray-400"
+                    : "border-gray-200 hover:bg-gray-50 text-gray-600"
+              } ${!isEditable ? "opacity-80 cursor-default" : ""}`}
+            >
+              <input
+                type="checkbox"
+                checked={isChecked}
+                disabled={!isEditable}
+                onChange={() => handleToggle(batch)}
+                className="rounded text-[#ff7a00] focus:ring-[#ff7a00] h-4 w-4 border-gray-300"
+              />
+              <span>{batch}</span>
+            </label>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+export default BatchEligibility;
